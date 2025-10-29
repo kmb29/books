@@ -1,0 +1,28 @@
+version: '3.9'
+services:
+  app:
+    image: yiisoftware/yii2-php:8.0-apache
+    container_name: books-app
+    volumes:
+      - ./:/app
+      - ./apache.conf:/etc/apache2/sites-enabled/000-default.conf      
+    ports:
+      - "8080:80"
+    depends_on:
+      - db
+
+  db:
+    image: mariadb:10.6
+    container_name: books-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: yii2advanced
+      MYSQL_USER: yii2
+      MYSQL_PASSWORD: yii2
+    volumes:
+      - db_data:/var/lib/mysql
+
+volumes:
+  db_data:
+
